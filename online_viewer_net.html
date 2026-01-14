@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Doomsday Clock – Exam Threat Mode</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: radial-gradient(circle at center, #160000, #000);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "Segoe UI", Arial, sans-serif;
+        color: #ff4d4d;
+        overflow: hidden;
+    }
+
+    .container {
+        text-align: center;
+        border: 3px solid #ff4d4d;
+        padding: 45px 60px;
+        box-shadow: 0 0 70px rgba(255, 77, 77, 0.7);
+        animation: pulse 2s infinite;
+        max-width: 90%;
+    }
+
+    @keyframes pulse {
+        0% { box-shadow: 0 0 25px rgba(255,77,77,0.4); }
+        50% { box-shadow: 0 0 80px rgba(255,77,77,0.9); }
+        100% { box-shadow: 0 0 25px rgba(255,77,77,0.4); }
+    }
+
+    h1 {
+        font-size: 3rem;
+        letter-spacing: 5px;
+        margin-bottom: 10px;
+    }
+
+    .date {
+        font-size: 1.2rem;
+        color: #ffffff;
+        margin-bottom: 35px;
+    }
+
+    .countdown {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        flex-wrap: wrap;
+        margin-bottom: 30px;
+    }
+
+    .unit {
+        min-width: 90px;
+    }
+
+    .value {
+        font-size: 3.2rem;
+        font-weight: bold;
+    }
+
+    .label {
+        font-size: 0.85rem;
+        letter-spacing: 2px;
+        color: #ffb3b3;
+    }
+
+    .seconds {
+        animation: tick 1s infinite;
+    }
+
+    @keyframes tick {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.25); }
+        100% { transform: scale(1); }
+    }
+
+    .threat-box {
+        margin-top: 25px;
+        padding: 18px 25px;
+        border: 1px solid #ff4d4d;
+        font-size: 1.15rem;
+        letter-spacing: 1px;
+        background: rgba(255, 0, 0, 0.05);
+        animation: flicker 4s infinite;
+        min-height: 60px;
+    }
+
+    @keyframes flicker {
+        0%, 100% { opacity: 1; }
+        45% { opacity: 0.75; }
+        50% { opacity: 0.4; }
+        55% { opacity: 0.8; }
+    }
+
+    .final {
+        font-size: 3rem;
+        font-weight: bold;
+        animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+        0%, 50% { opacity: 1; }
+        51%, 100% { opacity: 0.2; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+    <h1>DOOMSDAY CLOCK</h1>
+    <div class="date">Exams Begin • 09 February 2026</div>
+
+    <div class="countdown">
+        <div class="unit">
+            <div class="value" id="days">--</div>
+            <div class="label">DAYS</div>
+        </div>
+        <div class="unit">
+            <div class="value" id="hours">--</div>
+            <div class="label">HOURS</div>
+        </div>
+        <div class="unit">
+            <div class="value" id="minutes">--</div>
+            <div class="label">MINUTES</div>
+        </div>
+        <div class="unit seconds">
+            <div class="value" id="seconds">--</div>
+            <div class="label">SECONDS</div>
+        </div>
+    </div>
+
+    <div class="threat-box" id="threat">
+        You are already late.
+    </div>
+</div>
+
+<script>
+    const examDate = new Date("2026-02-09T00:00:00");
+
+    const threats = [
+        "You cannot cram character at the last moment.",
+        "Every second wasted now will be paid with panic later.",
+        "Someone weaker than you is studying right now.",
+        "This clock does not care about excuses.",
+        "If today is lost, the exam will remember.",
+        "Discipline today or regret tomorrow.",
+        "Time is leaving. You are staying.",
+        "Failure is quietly being prepared by procrastination.",
+        "No revision day is coming to save you.",
+        "The syllabus is not afraid of your confidence."
+    ];
+
+    function updateCountdown() {
+        const now = new Date();
+        const diff = examDate - now;
+
+        if (diff <= 0) {
+            document.getElementById("main").innerHTML =
+                '<div class="final">TIME UP</div>';
+            return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("days").textContent = days;
+        document.getElementById("hours").textContent = hours.toString().padStart(2, "0");
+        document.getElementById("minutes").textContent = minutes.toString().padStart(2, "0");
+        document.getElementById("seconds").textContent = seconds.toString().padStart(2, "0");
+    }
+
+    function rotateThreat() {
+        const threatBox = document.getElementById("threat");
+        const randomIndex = Math.floor(Math.random() * threats.length);
+        threatBox.textContent = threats[randomIndex];
+    }
+
+    setInterval(updateCountdown, 1000);
+    setInterval(rotateThreat, 7000);
+
+    updateCountdown();
+    rotateThreat();
+</script>
+
+</body>
+</html>
